@@ -33,6 +33,7 @@ public class Main {
         else { System.out.println("Coffee was not found."); }
 
         // TODO: test printDailyReport() - call it and confirm the totals look correct against sampleItems.
+
         log.printDailyReport();
 
 
@@ -57,7 +58,6 @@ public class Main {
         line.addToFront(express);
 
         // TODO: test removeFromFront() - remove and print who gets served first. Should it be Nguyen?
-
         Customer served = line.removeFromFront();
         if (served != null) { System.out.println("Customer served first: " + served.getName()); } 
         else { System.out.println("No customer was served."); }
@@ -70,5 +70,68 @@ public class Main {
 
         // TODO: after your test calls above, print line.size() again and confirm it changed correctly.
         System.out.println("Final Checkout Line size = " + line.size());
+
+        // --- Purchase Log Performance Test ---  //
+
+        PurchaseLog arrayLog = new PurchaseLog();
+        PurchaseLogLinkedList linkedLog = new PurchaseLogLinkedList();
+
+        // Add items to both lists
+        for (int i = 0; i < 10000; i++) {
+
+            PurchaseItem item = new PurchaseItem("Item" + i, 1.00);
+            arrayLog.addItem(item);
+            linkedLog.addItem(item);
+
+        }
+
+        // Test ArrayList
+        long start = System.nanoTime();
+        for (int i = 0; i < 1000; i++) { arrayLog.findItemByName("Item9999"); }
+        long arrayTime = System.nanoTime() - start;
+
+        // Test LinkedList
+        start = System.nanoTime();
+        for (int i = 0; i < 1000; i++) { linkedLog.findItemByName("Item9999"); }
+        long linkedTime = System.nanoTime() - start;
+
+        // Display results
+        System.out.println("\nPurchase Log Performance:");
+        System.out.println("ArrayList: " + arrayTime + " nanoseconds");
+        System.out.println("LinkedList: " + linkedTime + " nanoseconds");
+
+
+        // --- Checkout Line Performance Test --- //
+
+        CheckoutLine linkedLine = new CheckoutLine();
+        CheckoutLineArrayList arrayLine = new CheckoutLineArrayList();
+
+        // Add customers to both lines
+        for (int i = 0; i < 10000; i++) {
+
+            Customer customer = new Customer("Customer" + i, 1);
+            linkedLine.addToBack(customer);
+            arrayLine.addToBack(customer);
+
+        }
+
+        Customer newCustomer = new Customer("Express", 1);
+
+        // Test LinkedList
+        start = System.nanoTime();
+        for (int i = 0; i < 1000; i++) { linkedLine.addToFront(newCustomer); }
+        linkedTime = System.nanoTime() - start;
+
+        // Test ArrayList
+        start = System.nanoTime();
+        for (int i = 0; i < 1000; i++) { arrayLine.addToFront(newCustomer);}
+        arrayTime = System.nanoTime() - start;
+
+        // Display results
+        System.out.println("\nCheckout Line Performance:");
+        System.out.println("LinkedList: " + linkedTime + " nanoseconds");
+        System.out.println("ArrayList: " + arrayTime + " nanoseconds");
+
+
     }
 }
